@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%" style="background:#ffffff; font-family: Inter, system-ui, sans-serif;">
+  <rect width="960" height="620" fill="#f8fafc" />
+
+  <!-- Header -->
+  <text x="480" y="35" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Smart Library Management System - Relational ER Diagram</text>
+  <text x="480" y="55" font-size="12" fill="#64748b" text-anchor="middle">17 Normalized Tables with Foreign Keys, Cascading Rules, and Physical Copy Tracking</text>
+
+  <!-- Entity 1: USERS -->
+  <g transform="translate(40, 80)">
+    <rect width="180" height="130" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">USERS</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#2563eb">PK</tspan> user_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold">UQ</tspan> email : VARCHAR</text>
+    <text x="10" y="88" font-size="11" fill="#334155">password_hash : VARCHAR</text>
+    <text x="10" y="108" font-size="11" fill="#334155">role : ENUM(adm,lib,stu)</text>
+  </g>
+
+  <!-- Entity 2: STUDENTS -->
+  <g transform="translate(40, 250)">
+    <rect width="180" height="150" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#10b981" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#047857" text-anchor="middle">STUDENTS</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#059669">PK</tspan> student_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> user_id : INT</text>
+    <text x="10" y="88" font-size="11" fill="#334155"><tspan font-weight="bold">UQ</tspan> register_number : STR</text>
+    <text x="10" y="108" font-size="11" fill="#334155">student_name : VARCHAR</text>
+    <text x="10" y="128" font-size="11" fill="#334155">max_borrow_limit : INT</text>
+  </g>
+
+  <!-- Entity 3: LIBRARIANS -->
+  <g transform="translate(40, 440)">
+    <rect width="180" height="110" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#6366f1" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#4338ca" text-anchor="middle">LIBRARIANS</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#4f46e5">PK</tspan> librarian_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> user_id : INT</text>
+    <text x="10" y="88" font-size="11" fill="#334155">full_name : VARCHAR</text>
+  </g>
+
+  <!-- Entity 4: BOOKS -->
+  <g transform="translate(390, 80)">
+    <rect width="180" height="170" rx="8" fill="#ffffff" stroke="#ec4899" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#ec4899" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#be185d" text-anchor="middle">BOOKS</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#db2777">PK</tspan> book_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold">UQ</tspan> isbn : VARCHAR</text>
+    <text x="10" y="88" font-size="11" fill="#334155">title : VARCHAR</text>
+    <text x="10" y="108" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> category_id : INT</text>
+    <text x="10" y="128" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> publisher_id : INT</text>
+    <text x="10" y="148" font-size="11" fill="#334155">shelf_location : VARCHAR</text>
+  </g>
+
+  <!-- Entity 5: BOOK_COPIES -->
+  <g transform="translate(390, 300)">
+    <rect width="180" height="130" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#8b5cf6" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#6d28d9" text-anchor="middle">BOOK_COPIES</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#7c3aed">PK</tspan> copy_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> book_id : INT</text>
+    <text x="10" y="88" font-size="11" fill="#334155"><tspan font-weight="bold">UQ</tspan> accession_number : STR</text>
+    <text x="10" y="108" font-size="11" fill="#334155">status : ENUM(avail,iss,res)</text>
+  </g>
+
+  <!-- Entity 6: BOOK_ISSUES -->
+  <g transform="translate(390, 470)">
+    <rect width="180" height="130" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">BOOK_ISSUES</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">PK</tspan> issue_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> copy_id : INT</text>
+    <text x="10" y="88" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> student_id : INT</text>
+    <text x="10" y="108" font-size="11" fill="#334155">status : ENUM(act,ret,ovr)</text>
+  </g>
+
+  <!-- Entity 7: FINES -->
+  <g transform="translate(730, 470)">
+    <rect width="180" height="130" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#ef4444" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="middle">FINES</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#dc2626">PK</tspan> fine_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> issue_id : INT (UQ)</text>
+    <text x="10" y="88" font-size="11" fill="#334155">overdue_days : INT</text>
+    <text x="10" y="108" font-size="11" fill="#334155">balance_amount : DECIMAL</text>
+  </g>
+
+  <!-- Entity 8: RESERVATIONS -->
+  <g transform="translate(730, 250)">
+    <rect width="180" height="140" rx="8" fill="#ffffff" stroke="#06b6d4" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#06b6d4" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#0e7490" text-anchor="middle">RESERVATIONS</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#0891b2">PK</tspan> reservation_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> book_id : INT</text>
+    <text x="10" y="88" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#d97706">FK</tspan> student_id : INT</text>
+    <text x="10" y="108" font-size="11" fill="#334155">queue_position : INT</text>
+    <text x="10" y="128" font-size="11" fill="#334155">status : ENUM(pnd,alc,ful)</text>
+  </g>
+
+  <!-- Entity 9: CATEGORIES -->
+  <g transform="translate(730, 80)">
+    <rect width="180" height="90" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="2" />
+    <path d="M 0 30 L 180 30" stroke="#14b8a6" stroke-width="1.5" />
+    <text x="90" y="21" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">CATEGORIES</text>
+    <text x="10" y="48" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#0d9488">PK</tspan> category_id : INT</text>
+    <text x="10" y="68" font-size="11" fill="#334155"><tspan font-weight="bold">UQ</tspan> name : VARCHAR</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="130" y1="210" x2="130" y2="250" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4" />
+  <line x1="130" y1="400" x2="130" y2="440" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4" />
+  <line x1="480" y1="250" x2="480" y2="300" stroke="#94a3b8" stroke-width="2" />
+  <line x1="480" y1="430" x2="480" y2="470" stroke="#94a3b8" stroke-width="2" />
+  <line x1="220" y1="520" x2="390" y2="520" stroke="#94a3b8" stroke-width="2" />
+  <line x1="570" y1="535" x2="730" y2="535" stroke="#94a3b8" stroke-width="2" />
+  <line x1="570" y1="320" x2="730" y2="320" stroke="#94a3b8" stroke-width="2" />
+  <line x1="570" y1="125" x2="730" y2="125" stroke="#94a3b8" stroke-width="2" />
+</svg>
+
